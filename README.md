@@ -86,6 +86,8 @@ import fcose from 'cytoscape-fcose';
 cytoscape.use( fcose );
 ```
 
+In tools that support the `exports` field of `package.json` (Node, webpack 5, Rollup, esbuild, Vite), `import` gets the ES module build, `cytoscape-fcose.mjs`. `require()`, AMD and tools that ignore `exports`, such as webpack 4, keep getting the UMD build, `cytoscape-fcose.js`. Import the default export as shown above: with the ES module build, `import * as fcose from 'cytoscape-fcose'` gives the module namespace, which `cytoscape.use()` can't call.
+
 CommonJS require:
 
 ```js
@@ -236,9 +238,9 @@ If they are not set, fCoSE uses default options.
 ## Build targets
 
 * `npm run test` : Run Mocha tests in `./test`
-* `npm run build` : Build `./src/**` into `cytoscape-fcose.js`
-* `npm run watch` : Automatically build on changes with live reloading (N.b. you must already have an HTTP server running)
-* `npm run dev` : Automatically build on changes with live reloading with webpack dev server
+* `npm run build` : Build `./src/**` into `cytoscape-fcose.js` (UMD) and `cytoscape-fcose.mjs` (ES module)
+* `npm run watch` : Automatically build on changes with live reloading (N.b. you must already have an HTTP server running). Rebuilds only `cytoscape-fcose.js`; run `npm run build` before committing.
+* `npm run dev` : Automatically build on changes with live reloading with webpack dev server. Rebuilds only `cytoscape-fcose.js`.
 * `npm run lint` : Run eslint on the source
 
 N.b. all builds use babel, so modern ES features can be used in the `src`.
