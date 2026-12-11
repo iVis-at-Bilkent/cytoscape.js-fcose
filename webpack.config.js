@@ -16,7 +16,24 @@ let config = {
     filename: pkg.name + '.js',
     library: camelcase( pkg.name ),
     libraryTarget: 'umd',
-    globalObject: 'this'
+    globalObject: 'this',
+    // Keep the UMD build ES5, as it has been. A target array such as
+    // ['web', 'es5'] would do the same, but stops webpack-dev-server 3
+    // from injecting its client, which only accepts a plain 'web' target.
+    environment: {
+      arrowFunction: false,
+      asyncFunction: false,
+      bigIntLiteral: false,
+      const: false,
+      destructuring: false,
+      dynamicImport: false,
+      forOf: false,
+      methodShorthand: false,
+      globalThis: false,
+      module: false,
+      optionalChaining: false,
+      templateLiteral: false
+    }
   },
   module: {
     rules: [

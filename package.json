@@ -3,14 +3,23 @@
   "version": "2.1.0",
   "description": "The fCoSE layout for Cytoscape.js by Bilkent with fast compound node placement",
   "main": "cytoscape-fcose.js",
+  "exports": {
+    ".": {
+      "import": "./cytoscape-fcose.mjs",
+      "require": "./cytoscape-fcose.js",
+      "default": "./cytoscape-fcose.js"
+    },
+    "./package.json": "./package.json",
+    "./*": "./*"
+  },
   "author": {
     "name": "iVis-at-Bilkent"
   },
   "scripts": {
     "copyright": "update license",
     "lint": "eslint src",
-    "build": "cross-env NODE_ENV=production webpack",
-    "build:min": "cross-env NODE_ENV=production MIN=true webpack",
+    "build": "cross-env NODE_ENV=production webpack && rollup -c",
+    "build:min": "cross-env NODE_ENV=production MIN=true webpack && rollup -c",
     "build:release": "run-s build copyright",
     "watch": "webpack --progress --watch",
     "dev": "webpack-dev-server --open",
@@ -31,8 +40,11 @@
   "homepage": "https://github.com/iVis-at-Bilkent/cytoscape.js-fcose",
   "devDependencies": {
     "@babel/core": "^7.26.0",
-    "babel-loader": "^9.2.1",
+    "@babel/plugin-transform-strict-mode": "^7.29.17",
     "@babel/preset-env": "^7.26.0",
+    "@rollup/plugin-babel": "^6.1.0",
+    "@rollup/plugin-commonjs": "^29.1.0",
+    "babel-loader": "^9.2.1",
     "camelcase": "^6.2.0",
     "chai": "4.0.2",
     "cpy-cli": "^3.1.1",
@@ -42,9 +54,10 @@
     "mocha": "8.4.0",
     "npm-run-all": "^4.1.2",
     "rimraf": "^3.0.2",
+    "rollup": "^4.70.0",
     "update": "^0.7.4",
     "updater-license": "^1.0.0",
-    "webpack": "^5.37.0",
+    "webpack": "^5.113.0",
     "webpack-cli": "^4.7.0",
     "webpack-dev-server": "^3.11.2"
   },
